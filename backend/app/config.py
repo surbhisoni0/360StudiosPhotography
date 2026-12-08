@@ -28,7 +28,7 @@ class Config:
     def reload(self):
         _load_dotenv()
         e = lambda k, d="": os.environ.get(k, d).strip()
-        self.frontend_dir = Path(e("FRONTEND_DIR") or BASE_DIR.parent / "frontend-static").resolve()
+        self.frontend_dir = self._find_frontend(e("FRONTEND_DIR"))
         self.data_dir = Path(e("STUDIO_DATA_DIR") or BASE_DIR / "data").resolve()
         if os.environ.get("VERCEL") and not e("STUDIO_DATA_DIR"):
             # Vercel's disk is read-only except /tmp (temporary: wiped on cold starts).
@@ -54,6 +54,20 @@ class Config:
         self.plausible_domain = e("PLAUSIBLE_DOMAIN")
         self.plausible_src = e("PLAUSIBLE_SRC") or "https://plausible.io/js/script.js"
         self.cors_origins = [o.strip() for o in e("CORS_ORIGINS").split(",") if o.strip()]
+
+    @staticmethod
+    def _find_frontend(explicit=""):
+        """Find the frontend-static folder (its location differs on hosts like Vercel)."""
+        if explicit:
+            return Path(explicit).resolve()
+        cands = [BASE_DIR.parent / "frontend-static", Path.cwd() / "frontend-static",
+                 BASE_DIR / "frontend-static", Path("/var/task/frontend-static")]
+        for up in list(BASE_DIR.parents)[:5]:
+            cands.append(up / "frontend-static")
+        for c in cands:
+            if (c / "index.html").is_file():
+                return c.resolve()
+        return (BASE_DIR.parent / "frontend-static").resolve()
 
     @property
     def db_path(self):
