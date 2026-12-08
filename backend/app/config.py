@@ -30,6 +30,15 @@ class Config:
         e = lambda k, d="": os.environ.get(k, d).strip()
         self.frontend_dir = Path(e("FRONTEND_DIR") or BASE_DIR.parent / "frontend-static").resolve()
         self.data_dir = Path(e("STUDIO_DATA_DIR") or BASE_DIR / "data").resolve()
+        if os.environ.get("VERCEL") and not e("STUDIO_DATA_DIR"):
+            # Vercel's disk is read-only except /tmp (temporary: wiped on cold starts).
+            tmp = Path("/tmp/studio-data")
+            if not (tmp / "studio.db").exists():
+                import shutil
+                tmp.mkdir(parents=True, exist_ok=True)
+                if (BASE_DIR / "data" / "studio.db").is_file():
+                    shutil.copy(BASE_DIR / "data" / "studio.db", tmp / "studio.db")
+            self.data_dir = tmp
         self.site_url = (e("SITE_URL") or "https://360-studios-photography.vercel.app").rstrip("/")
         self.admin_username = e("ADMIN_USERNAME")
         self.admin_password = os.environ.get("ADMIN_PASSWORD", "")
