@@ -1,0 +1,20 @@
+360 STUDIOS — CLIENT PHOTO INTEGRATION
+
+This version integrates the 74 photographs supplied in the Selected Photos archive.
+
+Photo assets:
+- frontend-static/images/client-photos/wedding/   (64 photographs)
+- frontend-static/images/client-photos/jewellery/ (7 photographs)
+- frontend-static/images/client-photos/product/   (3 photographs)
+
+The homepage, About, Contact and Journal previews now use local supplied photographs.
+The portfolio API is migrated on application startup to three real photo collections:
+Wedding Photography, Jewellery Photography and Product Photography.
+
+Database safety:
+- No database file is replaced in this package.
+- On startup, the backend updates only the known seeded/demo portfolio rows.
+- Existing bookings, enquiries, admin accounts, settings and private client galleries are preserved.
+- If custom portfolio projects have been added, the migration deliberately skips replacing them.
+
+Run the project using the same backend setup and command documented in the existing README.

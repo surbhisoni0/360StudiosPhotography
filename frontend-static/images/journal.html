@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe9" />
+    <meta name="description" content="The 360 Studios Journal — wedding photography stories, tips, ideas and inspiration." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Didact+Gothic&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <title>Journal — 360 Studios | Wedding Photography Tips, Ideas & Inspiration</title>
+    <link rel="stylesheet" href="css/enhance.css" />
+    <link rel="canonical" href="%SITE_URL%/journal.html" />
+    <link rel="icon" href="images/logo.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="360 Studios" />
+    <meta property="og:title" content="Journal — 360 Studios | Wedding Photography Tips, Ideas & Inspiration" />
+    <meta property="og:description" content="The 360 Studios Journal — wedding photography stories, tips, ideas and inspiration." />
+    <meta property="og:url" content="%SITE_URL%/journal.html" />
+    <meta property="og:image" content="%SITE_URL%/images/client-photos/wedding/wedding-38.jpg" />
+    <meta property="og:image:alt" content="Wedding photograph by 360 Studios" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Journal — 360 Studios | Wedding Photography Tips, Ideas & Inspiration" />
+    <meta name="twitter:description" content="The 360 Studios Journal — wedding photography stories, tips, ideas and inspiration." />
+    <meta name="twitter:image" content="%SITE_URL%/images/client-photos/wedding/wedding-38.jpg" />
+  </head>
+  <body class="past-hero">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="site-header scrolled" id="siteHeader">
+      <a href="index.html" class="brand"><img src="images/logo.jpeg" alt="360 Studios" class="brand-logo" /><span class="brand-name">360 STUDIOS</span></a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="portfolio.html" class="nav-link">Portfolio</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <div class="nav-dd"><button class="nav-link nav-dd-btn">Pages <span class="chev">&#9662;</span></button>
+          <div class="nav-dd-menu"><a href="plan.html">Plan Your Shoot</a>
+            <a href="index.html#services">Services</a><a href="index.html#process">Our Process</a><a href="index.html#albums">Albums</a><a href="index.html#testimonials">Love Notes</a></div>
+        </div>
+      </nav>
+      <div class="header-right">
+        <a href="https://wa.me/919079237738" target="_blank" rel="noopener" class="btn-book">Book Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </header>
+    <div class="social-rail"><a href="#" data-social="instagram" hidden>IG</a><a href="#" data-social="facebook" hidden>FB</a><a href="#" data-social="youtube" hidden>YT</a></div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mm-link">Home</a><a href="portfolio.html" class="mm-link">Portfolio</a><a href="journal.html" class="mm-link">Journal</a><a href="about.html" class="mm-link">About</a><a href="plan.html" class="mm-link">Plan a Shoot</a>
+      <a href="contact.html" class="mm-link">Contact</a>
+      <a href="https://wa.me/919079237738" class="mm-book" target="_blank" rel="noopener">Book Now</a>
+    </div>
+
+    <main id="main">
+    <section class="jr-hero">
+      <div class="jr-strip" id="jrStrip"></div>
+      <span class="jr-tag">The Journal — Stories, Tips & Inspiration</span>
+      <h1 class="jr-title">Stories Worth <em>telling</em></h1>
+      <p class="jr-sub">Behind every wedding lies a thousand untold moments. Here, we share the stories, the inspiration, and the quiet magic that makes each celebration unforgettable.</p>
+      <div class="jr-stats">
+        <div class="jr-stat"><div class="num">9</div><div class="lbl">Stories</div></div>
+        <div class="jr-stat"><div class="num">5</div><div class="lbl">Categories</div></div>
+      </div>
+    </section>
+
+    <section class="featured-wrap">
+      <span class="featured-label">Featured Story</span>
+      <div class="featured-post reveal" id="featuredPost"></div>
+    </section>
+
+    <section class="jr-archive">
+      <div class="filters" id="jrFilters"></div>
+      <div class="jr-grid" id="jrGrid"></div>
+    </section>
+
+    <section class="jr-news">
+      <div class="jr-news-text">
+        <span class="nt-tag">Stay Inspired</span>
+        <h2>Stories Delivered <em>to your inbox</em></h2>
+        <p>Subscribe to our journal for wedding inspiration, behind-the-scenes stories, and exclusive tips from our creative team. No spam, just beautiful narratives.</p>
+        <form class="news-form" data-endpoint="/newsletter" novalidate>
+          <input type="email" name="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&#8594;</button>
+        </form>
+        <div class="news-note">By subscribing you agree to our <a href="privacy.html">privacy policy</a></div>
+        <div class="join">Join <b>500+</b> Couples who read our stories</div>
+      </div>
+      <div class="jr-news-media">
+        <img src="/images/client-photos/wedding/wedding-38.jpg" alt="Wedding inspiration" />
+        <div class="nq"><span class="star">&#10022;</span><blockquote>Every frame is a feeling preserved — a quiet secret kept forever.</blockquote><cite>— 360 Studios</cite></div>
+      </div>
+    </section>
+
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="footer-top">
+        <div class="footer-brand"><img src="images/logo.jpeg" alt="360 Studios" class="footer-logo" /><div><p class="footer-tag">Fine art wedding photography & cinematography, crafted with an editorial soul.</p></div></div>
+        <a href="https://wa.me/919079237738" target="_blank" rel="noopener" class="lets-talk">Let's Talk <span>&#8599;</span></a>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol"><h4>Studio</h4><a href="portfolio.html">Portfolio</a><a href="index.html#albums">Albums</a><a href="journal.html">Journal</a><a href="about.html">About</a></div>
+        <div class="fcol"><h4>Services</h4><a href="index.html#services">Wedding Photography</a><a href="index.html#services">Cinematography</a><a href="index.html#services">Destination Weddings</a><a href="index.html#services">Portraits</a></div>
+        <div class="fcol"><h4>Contact</h4><a href="tel:+919079237738">+91 90792 37738</a><a href="mailto:inquiry.360studios@gmail.com">inquiry.360studios@gmail.com</a><span class="faddr">G-88 (A), G Block Colony, Vaishali Nagar, Ajmer, Rajasthan</span></div>
+        <div class="fcol" data-social-col><h4>Follow</h4><a href="#" data-social="instagram" hidden>Instagram</a><a href="#" data-social="facebook" hidden>Facebook</a><a href="#" data-social="youtube" hidden>YouTube</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; <span id="year"></span> 360 Studios. All rights reserved.</span><span class="fmade">Designed with an editorial eye · Ajmer, India</span><span class="flinks"><a href="plan.html">Plan a Shoot</a> · <a href="privacy.html">Privacy</a> · <a href="#" data-cookie-settings hidden>Cookie settings</a></span></div>
+    </footer>
+
+    <a href="https://wa.me/919079237738" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 .9-4.8-.3-.4C5.5 18.6 5 16.8 5 15c0-6.1 4.9-11 11-11s11 4.9 11 11-4.9 10.8-11 10.8zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1-2.6-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+    <div class="toast-wrap" id="toastWrap"></div>
+  
+    <script src="js/shared.js"></script>
+    <script src="js/journal.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/assistant.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+
+
+
+
+
+
+
+
+
+
+
+/* ===== 360 Studios — cinematic / luxury-editorial enhancement layer (loaded after the original CSS) =====
+   Everything here is additive: original layout, copy and colours remain; this adds depth, motion, a11y. */
+:root{
+  --muted:#665f55;            /* was #7d766c = 3.9:1 on cream; this is 5.5:1 (WCAG AA) */
+  --accent-ink:#7a5b31;       /* gold for small text on cream, 5.3:1 */
+  --ease:cubic-bezier(.19,.8,.22,1);
+}
+[hidden]{display:none!important}
+html{scroll-padding-top:92px}
+body{text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.serif-h2{text-wrap:balance}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- cursor: only hidden when the custom cursor is actually running ---------- */
+body{cursor:auto}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html:not(.has-cursor) .cursor,html:not(.has-cursor) .cursor-dot{display:none}
+html:not(.has-cursor) a,html:not(.has-cursor) button,html:not(.has-cursor) [role=button],html:not(.has-cursor) .hframe,html:not(.has-cursor) .acard,html:not(.has-cursor) .acard2,html:not(.has-cursor) .pf,html:not(.has-cursor) .vproj{cursor:pointer!important}
+.cursor::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:0;transition:.3s}
+.cursor.label{width:84px!important;height:84px!important;background:rgba(33,29,25,.82);border-color:transparent;backdrop-filter:blur(3px)}
+.cursor.label::after{opacity:1}
+
+/* ---------- accessibility ---------- */
+.skip-link{position:fixed;left:16px;top:-80px;z-index:20000;background:var(--ink);color:var(--cream);padding:14px 22px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;transition:top .25s}
+.skip-link:focus{top:16px;outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main:focus{outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+.menu-toggle{min-width:44px;min-height:44px}
+.filter-chip,.ftab,.nav-link{min-height:44px}
+.jcat,.tl-eyebrow,.eyebrow{color:var(--accent-ink)}
+.hero .eyebrow,.footer .eyebrow,.jr-news .eyebrow,.hero-meta{color:inherit}
+.img-failed{display:none!important}
+.brand-logo.img-failed,.loader-logo.img-failed,.footer-logo.img-failed{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button.hframe{border:0;padding:0;font:inherit;color:inherit;background:#ddd;display:block}
+
+/* ---------- loader: shorter, with a text fallback if the logo file is absent ---------- */
+.loader-word{display:block;margin-top:18px;font-family:var(--serif);font-size:1.15rem;letter-spacing:.5em;text-indent:.5em;color:var(--ink)}
+
+/* ---------- hero: cinematic grain, vignette, line-by-line title reveal ---------- */
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.hero-tint{background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(14,11,9,.55) 100%),linear-gradient(180deg,rgba(14,11,9,.45),rgba(14,11,9,.15) 40%,rgba(14,11,9,.65))!important}
+html.js .hero-title .l1,html.js .hero-title .l2,html.js .hero-title .l3{opacity:0;transform:translateY(46px);clip-path:inset(-5% 0 100% 0);transition:opacity 1s var(--ease),transform 1.3s var(--ease),clip-path 1.3s var(--ease)}
+html.js body.is-loaded .hero-title .l1,html.js body.is-loaded .hero-title .l2,html.js body.is-loaded .hero-title .l3{opacity:1;transform:none;clip-path:inset(-5% 0 -25% 0)}
+html.js body.is-loaded .hero-title .l2{transition-delay:.15s}
+html.js body.is-loaded .hero-title .l3{transition-delay:.3s}
+html.js .hero-actions,html.js .hero-meta{opacity:0;transform:translateY(20px);transition:opacity 1s .7s var(--ease),transform 1s .7s var(--ease)}
+html.js body.is-loaded .hero-actions,html.js body.is-loaded .hero-meta{opacity:1;transform:none}
+
+/* ---------- image reveals + heading reveals (class added by JS only, so no-JS stays visible) ---------- */
+/* the wipe lives on the <img>, not the box: a clipped box has zero visible area, so IntersectionObserver never fires and the photo would stay hidden forever */
+.img-reveal{overflow:hidden}
+.img-reveal img{clip-path:inset(0 0 100% 0);transform:scale(1.22);transition:clip-path 1.3s var(--ease),transform 1.9s var(--ease)}
+.img-reveal.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.img-reveal.in:hover img{transform:scale(1.06);transition-duration:1.2s}
+.reveal-title{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s}
+.reveal-title.in{opacity:1;transform:none;filter:none}
+
+/* ---------- hover polish ---------- */
+.pf h3,.acard h3,.jcard h3,.vproj h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
+.pf:hover h3,.acard:hover h3,.jcard:hover h3,.vproj:hover h3,a.vproj:focus-visible h3{background-size:100% 1px}
+a.vproj,a.pf,a.acard,a.jcard{display:block;color:inherit;text-decoration:none}
+.btn-book,.btn-outline,.btn-submit,.mm-book{will-change:transform}
+.nav-link{position:relative}
+
+/* ---------- page transition veil ---------- */
+.page-veil{position:fixed;inset:0;background:var(--cream);z-index:19999;pointer-events:none;opacity:0;transition:opacity .34s ease}
+body.leaving .page-veil{opacity:1;pointer-events:all}
+
+/* ---------- consent banner ---------- */
+.consent{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);z-index:10040;width:min(94vw,760px);background:var(--ink);color:var(--cream);padding:20px 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transition:.45s var(--ease)}
+.consent.show{opacity:1;transform:translate(-50%,0)}
+.consent p{flex:1 1 320px;font-size:.88rem;line-height:1.6;color:rgba(244,239,233,.88)}
+.consent a{text-decoration:underline;color:#fff}
+.consent-actions{display:flex;gap:10px}
+.consent button{min-height:44px;padding:0 22px;font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(244,239,233,.6);background:transparent;color:var(--cream);transition:.3s}
+.consent .c-accept{background:var(--cream);color:var(--ink)}
+.consent button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- AI assistant widget ---------- */
+.as-fab{position:fixed;left:22px;bottom:22px;z-index:9000;min-height:52px;padding:0 22px 0 18px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border:1px solid rgba(255,255,255,.18);border-radius:52px;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 40px rgba(0,0,0,.28);transition:.35s var(--ease)}
+.as-fab:hover{transform:translateY(-3px);background:#000}
+.as-fab svg{width:20px;height:20px}
+.as-panel{position:fixed;left:22px;bottom:90px;z-index:9001;width:min(396px,calc(100vw - 28px));height:min(600px,calc(100vh - 120px));background:var(--cream);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.3);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(16px);transition:.4s var(--ease)}
+.as-panel.open{opacity:1;visibility:visible;transform:none}
+.as-head{padding:18px 20px;background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center}
+.as-head b{font-family:var(--serif);font-size:1.3rem;font-weight:500}
+.as-head small{display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,239,233,.7);margin-top:2px}
+.as-x{background:none;border:0;color:inherit;font-size:1.1rem;width:44px;height:44px}
+.as-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+
+
+
