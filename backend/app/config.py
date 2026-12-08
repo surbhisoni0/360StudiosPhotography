@@ -30,7 +30,7 @@ class Config:
         e = lambda k, d="": os.environ.get(k, d).strip()
         self.frontend_dir = Path(e("FRONTEND_DIR") or BASE_DIR.parent / "frontend-static").resolve()
         self.data_dir = Path(e("STUDIO_DATA_DIR") or BASE_DIR / "data").resolve()
-        self.site_url = (e("SITE_URL") or "360-studios-photography.vercel.app").rstrip("/")
+        self.site_url = (e("SITE_URL") or "https://360-studios-photography.vercel.app").rstrip("/")
         self.admin_username = e("ADMIN_USERNAME")
         self.admin_password = os.environ.get("ADMIN_PASSWORD", "")
         self.cookie_secure = _bool(e("COOKIE_SECURE"))
