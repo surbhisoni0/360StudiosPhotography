@@ -175,7 +175,17 @@ def page(name: str):
 
 for sub in ("css", "js", "images"):
     d = cfg.frontend_dir / sub
-    d.mkdir(parents=True, exist_ok=True)
-    app.mount("/" + sub, StaticFiles(directory=str(d)), name=sub)
-cfg.public_upload_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/media/portfolio", StaticFiles(directory=str(cfg.public_upload_dir)), name="media")
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass  # read-only host (e.g. Vercel): folder must already exist
+    if d.is_dir():
+        app.mount("/" + sub, StaticFiles(directory=str(d)), name=sub)
+    else:
+        log.warning("Frontend folder missing: %s", d)
+try:
+    cfg.public_upload_dir.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass
+if cfg.public_upload_dir.is_dir():
+    app.mount("/media/portfolio", StaticFiles(directory=str(cfg.public_upload_dir)), name="media")
