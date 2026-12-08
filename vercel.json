@@ -1,10 +1,7 @@
 {
   "functions": {
-    "api/index.py": {
-      "includeFiles": "{backend,frontend-static}/**"
+    "backend/app/main.py": {
+      "includeFiles": "{frontend-static,backend/data}/**"
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index" }
-  ]
+  }
 }
