@@ -1,5 +1,6 @@
 """360 Studios - FastAPI app. Serves the static frontend AND the JSON API from one origin (recommended setup)."""
 import logging
+import os
 import re
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
@@ -43,10 +44,24 @@ def bootstrap():
         db.close()
 
 
+_booted = False
+
+
+def bootstrap_once():
+    global _booted
+    if not _booted:
+        bootstrap()
+        _booted = True
+
+
 @asynccontextmanager
 async def lifespan(app):
-    bootstrap()
+    bootstrap_once()
     yield
+
+
+if os.environ.get("VERCEL"):
+    bootstrap_once()  # Vercel may not run the lifespan startup, so set up the database at import
 
 
 app = FastAPI(title="360 Studios", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
