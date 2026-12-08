@@ -156,6 +156,24 @@ def render_page(name: str, extra_headers=None):
     return HTMLResponse(html, headers={"Cache-Control": "no-cache", **(extra_headers or {})})
 
 
+@app.get("/_debug")
+def debug():
+    """Temporary diagnostics - remove once the site loads."""
+    import os
+    from pathlib import Path
+
+    def ls(p):
+        try:
+            return sorted(os.listdir(p))[:40]
+        except Exception as ex:
+            return f"error: {ex}"
+    base = Path(__file__).resolve().parent.parent
+    return {"file": str(Path(__file__).resolve()), "cwd": os.getcwd(),
+            "frontend_dir": str(cfg.frontend_dir), "frontend_has_index": (cfg.frontend_dir / "index.html").is_file(),
+            "ls_backend": ls(base), "ls_backend_parent": ls(base.parent), "ls_cwd": ls(os.getcwd()),
+            "ls_var_task": ls("/var/task"), "data_dir": str(cfg.data_dir), "ls_data": ls(cfg.data_dir)}
+
+
 @app.get("/")
 def home():
     return render_page("index.html")
